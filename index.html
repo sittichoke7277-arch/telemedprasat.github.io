@@ -1,0 +1,1011 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TELEMEDICINE อำเภอปราสาท จ.สุรินทร์</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f5f4f0;
+  --surface: #ffffff;
+  --surface2: #f0ede8;
+  --ink: #1a1714;
+  --ink2: #4a4540;
+  --ink3: #8a8480;
+  --accent: #1a3f6f;
+  --accent2: #2563a8;
+  --green: #1a6641;
+  --green-bg: #e8f5ee;
+  --amber: #7a4f00;
+  --amber-bg: #fff3d6;
+  --red: #7a1a1a;
+  --red-bg: #fde8e8;
+  --border: #dedad4;
+  --border2: #ccc8c0;
+  --mono: 'IBM Plex Mono', monospace;
+  --thai: 'Noto Sans Thai', sans-serif;
+  --radius: 8px;
+  --radius-lg: 14px;
+  --shadow: 0 1px 3px rgba(0,0,0,.08), 0 4px 16px rgba(0,0,0,.04);
+  --shadow-lg: 0 4px 24px rgba(0,0,0,.12);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--thai);
+  background: var(--bg);
+  color: var(--ink);
+  min-height: 100vh;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+/* ===== TOPBAR ===== */
+.topbar {
+  background: var(--accent);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 28px;
+  height: 56px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 2px 12px rgba(0,0,0,.18);
+}
+.topbar-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: .3px;
+}
+.topbar-brand .dot {
+  width: 8px; height: 8px;
+  background: #4ecca0;
+  border-radius: 50%;
+  animation: pulse 2s infinite;
+}
+@keyframes pulse {
+  0%,100%{opacity:1} 50%{opacity:.4}
+}
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.nav-pill {
+  background: rgba(255,255,255,.12);
+  border: 1px solid rgba(255,255,255,.2);
+  color: rgba(255,255,255,.9);
+  border-radius: 20px;
+  padding: 5px 14px;
+  font-size: 13px;
+  font-family: var(--thai);
+  cursor: pointer;
+  transition: all .2s;
+}
+.nav-pill:hover { background: rgba(255,255,255,.22); }
+.nav-pill.active {
+  background: white;
+  color: var(--accent);
+  font-weight: 600;
+}
+
+/* ===== HERO ===== */
+.hero {
+  background: var(--accent);
+  color: white;
+  padding: 48px 28px 56px;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    -55deg,
+    transparent 0,
+    transparent 30px,
+    rgba(255,255,255,.025) 30px,
+    rgba(255,255,255,.025) 60px
+  );
+}
+.hero-inner { max-width: 900px; margin: 0 auto; position: relative; }
+.hero-tag {
+  display: inline-block;
+  background: rgba(255,255,255,.12);
+  border: 1px solid rgba(255,255,255,.2);
+  border-radius: 20px;
+  padding: 4px 12px;
+  font-size: 12px;
+  font-family: var(--mono);
+  letter-spacing: .5px;
+  margin-bottom: 16px;
+  color: #a8d4ff;
+}
+.hero h1 {
+  font-size: clamp(22px,4vw,32px);
+  font-weight: 700;
+  line-height: 1.3;
+  margin-bottom: 8px;
+}
+.hero-sub {
+  font-size: 15px;
+  opacity: .75;
+  margin-bottom: 28px;
+}
+.hero-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+.h-stat {
+  background: rgba(255,255,255,.08);
+  border: 1px solid rgba(255,255,255,.12);
+  border-radius: var(--radius-lg);
+  padding: 14px 20px;
+  min-width: 140px;
+  flex: 1;
+}
+.h-stat-label {
+  font-size: 11px;
+  opacity: .65;
+  font-family: var(--mono);
+  letter-spacing: .5px;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+.h-stat-val {
+  font-size: 28px;
+  font-weight: 700;
+  font-family: var(--mono);
+  line-height: 1;
+}
+.h-stat-sub { font-size: 11px; opacity: .6; margin-top: 3px; }
+
+/* ===== MAIN LAYOUT ===== */
+.main { max-width: 960px; margin: 0 auto; padding: 32px 20px; }
+
+/* ===== SECTION HEADING ===== */
+.sec-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18px;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.sec-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.sec-title::before {
+  content: '';
+  display: block;
+  width: 4px; height: 18px;
+  background: var(--accent2);
+  border-radius: 2px;
+}
+
+/* ===== CHART ===== */
+.chart-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  margin-bottom: 28px;
+  box-shadow: var(--shadow);
+  overflow-x: auto;
+}
+.chart-area {
+  display: flex;
+  align-items: flex-end;
+  gap: 5px;
+  height: 200px;
+  padding-bottom: 8px;
+  min-width: 600px;
+}
+.bar-col { display: flex; flex-direction: column; align-items: center; flex: 1; }
+.bars { display: flex; gap: 2px; align-items: flex-end; height: 170px; }
+.b1 {
+  background: var(--accent2);
+  border-radius: 4px 4px 0 0;
+  min-width: 10px;
+  flex: 1;
+  transition: opacity .2s;
+  cursor: default;
+  position: relative;
+}
+.b1:hover::after {
+  content: attr(data-tip);
+  position: absolute;
+  bottom: calc(100% + 4px);
+  left: 50%; transform: translateX(-50%);
+  background: var(--ink);
+  color: white;
+  font-size: 11px;
+  padding: 3px 7px;
+  border-radius: 5px;
+  white-space: nowrap;
+  pointer-events: none;
+  font-family: var(--mono);
+}
+.b2 {
+  background: #fbbf24;
+  border-radius: 4px 4px 0 0;
+  min-width: 10px;
+  flex: 1;
+  opacity: .7;
+  cursor: default;
+  position: relative;
+}
+.b2:hover::after {
+  content: attr(data-tip);
+  position: absolute;
+  bottom: calc(100% + 4px);
+  left: 50%; transform: translateX(-50%);
+  background: var(--ink);
+  color: white;
+  font-size: 11px;
+  padding: 3px 7px;
+  border-radius: 5px;
+  white-space: nowrap;
+  pointer-events: none;
+  font-family: var(--mono);
+}
+.bar-label {
+  font-size: 9px;
+  color: var(--ink3);
+  text-align: center;
+  margin-top: 4px;
+  line-height: 1.2;
+  max-width: 46px;
+}
+.chart-legend {
+  display: flex;
+  gap: 20px;
+  margin-top: 14px;
+  font-size: 12px;
+  color: var(--ink2);
+}
+.legend-dot { width: 10px; height: 10px; border-radius: 2px; display: inline-block; margin-right: 5px; }
+
+/* ===== TABLE ===== */
+.table-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  margin-bottom: 28px;
+  overflow-x: auto;
+}
+table { width: 100%; border-collapse: collapse; min-width: 680px; }
+thead th {
+  background: var(--accent);
+  color: rgba(255,255,255,.9);
+  padding: 11px 10px;
+  font-size: 12px;
+  font-weight: 500;
+  text-align: center;
+  white-space: nowrap;
+  border-right: 1px solid rgba(255,255,255,.08);
+  font-family: var(--thai);
+}
+thead th:first-child { border-radius: 0; }
+thead th.tl { text-align: left; padding-left: 14px; }
+tbody tr { border-bottom: 1px solid var(--border); transition: background .12s; }
+tbody tr:hover { background: var(--surface2); }
+tbody tr.total-row {
+  background: #eef3fa;
+  border-top: 2px solid var(--accent);
+  font-weight: 600;
+}
+td {
+  padding: 9px 10px;
+  font-size: 13px;
+  text-align: center;
+  vertical-align: middle;
+  white-space: nowrap;
+  color: var(--ink);
+}
+td.tl { text-align: left; padding-left: 14px; font-size: 13px; }
+td.num { font-family: var(--mono); font-size: 12px; }
+.rank { color: var(--ink3); font-family: var(--mono); font-size: 11px; }
+
+/* Progress */
+.prog-wrap { display: flex; align-items: center; gap: 6px; }
+.prog-bar-bg { flex: 1; background: var(--surface2); border-radius: 10px; height: 6px; min-width: 40px; }
+.prog-bar { height: 6px; border-radius: 10px; transition: width .6s; }
+.prog-pct { font-size: 11px; font-family: var(--mono); min-width: 36px; text-align: right; }
+
+/* Badge */
+.badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 12px;
+  font-size: 11px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.b-green { background: var(--green-bg); color: var(--green); }
+.b-amber { background: var(--amber-bg); color: var(--amber); }
+.b-red { background: var(--red-bg); color: var(--red); }
+
+/* ===== FOOTER ===== */
+.footer {
+  background: var(--accent);
+  color: rgba(255,255,255,.6);
+  text-align: center;
+  padding: 20px;
+  font-size: 12px;
+  margin-top: 32px;
+}
+.footer strong { color: rgba(255,255,255,.9); }
+
+/* ===== ADMIN MODAL ===== */
+.admin-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(10,12,20,.65);
+  backdrop-filter: blur(3px);
+  z-index: 200;
+  align-items: flex-start;
+  justify-content: center;
+  overflow-y: auto;
+  padding: 20px;
+}
+.admin-overlay.open { display: flex; }
+.admin-box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  width: 100%;
+  max-width: 980px;
+  margin: auto;
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+}
+.admin-head {
+  background: #0f2d52;
+  color: white;
+  padding: 16px 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.admin-head h2 { font-size: 16px; font-weight: 600; }
+.admin-badge {
+  background: #d32f2f;
+  color: white;
+  font-size: 10px;
+  padding: 2px 8px;
+  border-radius: 10px;
+  font-family: var(--mono);
+  letter-spacing: .5px;
+  margin-left: 8px;
+}
+.btn-close {
+  background: rgba(255,255,255,.1);
+  border: none;
+  color: white;
+  width: 30px; height: 30px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 16px;
+  display: flex; align-items: center; justify-content: center;
+  transition: background .15s;
+}
+.btn-close:hover { background: rgba(255,255,255,.2); }
+
+/* Admin login */
+.admin-login {
+  padding: 40px 30px;
+  text-align: center;
+}
+.admin-login h3 { font-size: 17px; margin-bottom: 6px; }
+.admin-login p { font-size: 13px; color: var(--ink3); margin-bottom: 24px; }
+.input-wrap { position: relative; max-width: 260px; margin: 0 auto 14px; }
+.input-wrap input {
+  width: 100%;
+  padding: 10px 14px;
+  border: 1px solid var(--border2);
+  border-radius: var(--radius);
+  font-size: 14px;
+  font-family: var(--thai);
+  background: var(--bg);
+  color: var(--ink);
+  outline: none;
+  transition: border-color .2s;
+}
+.input-wrap input:focus { border-color: var(--accent2); }
+.login-err { font-size: 12px; color: var(--red); margin-top: -8px; margin-bottom: 10px; display: none; }
+
+/* Admin content */
+.admin-content { display: none; }
+.admin-content.show { display: block; }
+
+.admin-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 20px;
+  background: var(--surface2);
+  border-bottom: 1px solid var(--border);
+  flex-wrap: wrap;
+}
+.admin-toolbar .info {
+  font-size: 12px;
+  color: var(--ink2);
+  font-family: var(--mono);
+  margin-left: auto;
+}
+
+.btn {
+  padding: 8px 16px;
+  border-radius: var(--radius);
+  font-size: 13px;
+  font-family: var(--thai);
+  cursor: pointer;
+  border: 1px solid transparent;
+  font-weight: 500;
+  transition: all .15s;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.btn-primary { background: var(--accent); color: white; border-color: var(--accent); }
+.btn-primary:hover { background: #0f2d52; }
+.btn-success { background: var(--green); color: white; border-color: var(--green); }
+.btn-success:hover { background: #134d30; }
+.btn-outline { background: white; color: var(--accent); border-color: var(--accent); }
+.btn-outline:hover { background: #eef3fa; }
+.btn-danger { background: #c62828; color: white; border-color: #c62828; }
+.btn-danger:hover { background: #9b1c1c; }
+.btn-sm { padding: 4px 10px; font-size: 12px; }
+
+/* Admin table */
+.admin-tbl-wrap { overflow-x: auto; padding: 0 0 20px; }
+.admin-tbl {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 700px;
+  font-size: 13px;
+}
+.admin-tbl thead th {
+  background: #1a3f6f;
+  color: rgba(255,255,255,.85);
+  padding: 10px 10px;
+  font-size: 12px;
+  font-weight: 500;
+  text-align: center;
+  border-right: 1px solid rgba(255,255,255,.08);
+  white-space: nowrap;
+}
+.admin-tbl thead th.tl { text-align: left; padding-left: 14px; }
+.admin-tbl tbody tr { border-bottom: 1px solid var(--border); }
+.admin-tbl tbody tr:hover { background: #f5f9ff; }
+.admin-tbl td { padding: 7px 8px; text-align: center; vertical-align: middle; }
+.admin-tbl td.tl { text-align: left; padding-left: 14px; }
+.admin-tbl input[type="number"], .admin-tbl input[type="text"] {
+  width: 80px; border: 1px solid var(--border2);
+  border-radius: 5px; padding: 4px 7px;
+  font-size: 12px; font-family: var(--mono);
+  text-align: center; background: var(--bg); color: var(--ink);
+  transition: border-color .15s; outline: none;
+}
+.admin-tbl input[type="text"] { width: 130px; text-align: left; font-family: var(--thai); }
+.admin-tbl input:focus { border-color: var(--accent2); background: white; }
+.admin-tbl .total-row { background: #eef3fa; font-weight: 600; border-top: 2px solid var(--accent); }
+
+/* Add form */
+.add-row-form {
+  background: #f0f6ff;
+  border: 1.5px dashed var(--accent2);
+  border-radius: var(--radius-lg);
+  padding: 16px 20px;
+  margin: 0 20px 14px;
+  display: none;
+}
+.add-row-form.open { display: block; }
+.add-row-form h4 { font-size: 13px; font-weight: 600; color: var(--accent); margin-bottom: 12px; }
+.form-row { display: flex; gap: 10px; flex-wrap: wrap; align-items: flex-end; }
+.fg { display: flex; flex-direction: column; gap: 4px; }
+.fg label { font-size: 11px; color: var(--ink2); font-weight: 500; }
+.fg input {
+  border: 1px solid var(--border2);
+  border-radius: 6px;
+  padding: 7px 10px;
+  font-size: 13px;
+  font-family: var(--thai);
+  background: white;
+  color: var(--ink);
+  outline: none;
+  width: 150px;
+}
+.fg input[type="number"] { width: 90px; font-family: var(--mono); }
+.fg input:focus { border-color: var(--accent2); }
+
+/* Toast */
+.toast {
+  position: fixed;
+  bottom: 24px; right: 24px;
+  background: var(--accent);
+  color: white;
+  padding: 12px 18px;
+  border-radius: 10px;
+  font-size: 13px;
+  box-shadow: var(--shadow-lg);
+  transform: translateY(80px);
+  transition: transform .3s cubic-bezier(.34,1.56,.64,1);
+  z-index: 999;
+  max-width: 280px;
+}
+.toast.show { transform: translateY(0); }
+.toast.green { background: var(--green); }
+
+/* Update date display */
+.update-line {
+  font-size: 12px;
+  color: var(--ink3);
+  font-family: var(--mono);
+  padding: 10px 20px;
+  border-top: 1px solid var(--border);
+  text-align: right;
+}
+
+/* Responsive */
+@media(max-width:600px){
+  .hero { padding: 32px 16px 40px; }
+  .h-stat-val { font-size: 22px; }
+  .main { padding: 20px 12px; }
+  .topbar { padding: 0 14px; }
+  .topbar-brand span { display: none; }
+}
+</style>
+</head>
+<body>
+
+<!-- TOPBAR -->
+<nav class="topbar">
+  <div class="topbar-brand">
+    <div class="dot"></div>
+    <span>TELEMEDICINE Dashboard · อำเภอปราสาท จ.สุรินทร์</span>
+  </div>
+  <div class="topbar-actions">
+    <button class="nav-pill active" id="tabPublic" onclick="switchTab('public')">📊 แดชบอร์ด</button>
+    <button class="nav-pill" id="tabAdmin" onclick="openAdmin()">🔐 จัดการข้อมูล</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="publicView">
+  <div class="hero-inner">
+    <div class="hero-tag">LIVE · อัปเดตล่าสุด: <span id="heroDate">—</span></div>
+    <h1>ผลการดำเนินงาน Telemedicine<br>24 สถานบริการ อำเภอปราสาท</h1>
+    <p class="hero-sub">ข้อมูลผลงานรายหน่วยบริการ · เป้าหมาย 30% ของ OPD</p>
+    <div class="hero-stats" id="heroStats"></div>
+  </div>
+</section>
+
+<!-- MAIN CONTENT -->
+<main class="main">
+
+  <!-- Chart -->
+  <div class="sec-head">
+    <div class="sec-title">ผลงานเทียบเป้าหมาย รายสถานบริการ</div>
+  </div>
+  <div class="chart-card">
+    <div class="chart-area" id="barChart"></div>
+    <div class="chart-legend">
+      <span><span class="legend-dot" style="background:#2563a8"></span>ผลงานจริง (รวม)</span>
+      <span><span class="legend-dot" style="background:#fbbf24;opacity:.8"></span>เป้าหมาย 30%</span>
+    </div>
+  </div>
+
+  <!-- Table -->
+  <div class="sec-head">
+    <div class="sec-title">ตารางผลการดำเนินงานรายหน่วยบริการ</div>
+    <div style="font-size:12px;color:var(--ink3);font-family:var(--mono)">ข้อมูล ณ <span id="tableDate">—</span></div>
+  </div>
+  <div class="table-card">
+    <table>
+      <thead>
+        <tr>
+          <th style="width:36px">#</th>
+          <th class="tl">หน่วยบริการ</th>
+          <th>เป้า OPD</th>
+          <th>เป้า 30%</th>
+          <th>HDC</th>
+          <th>สอน.บัดดี้</th>
+          <th>หมอพร้อม</th>
+          <th>รวมผลงาน</th>
+          <th style="min-width:120px">% สำเร็จ</th>
+          <th>สถานะ</th>
+        </tr>
+      </thead>
+      <tbody id="publicTbody"></tbody>
+    </table>
+  </div>
+
+  <div id="updateLine" class="update-line" style="background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);margin-bottom:28px;"></div>
+
+</main>
+
+<footer class="footer">
+  <strong>ระบบติดตามผล TELEMEDICINE</strong> · อำเภอปราสาท จ.สุรินทร์ · สาธารณสุขอำเภอปราสาท
+</footer>
+
+<!-- ADMIN MODAL -->
+<div class="admin-overlay" id="adminOverlay">
+  <div class="admin-box">
+    <div class="admin-head">
+      <div style="display:flex;align-items:center;gap:8px">
+        <h2>จัดการข้อมูล</h2>
+        <span class="admin-badge">ADMIN</span>
+      </div>
+      <button class="btn-close" onclick="closeAdmin()">✕</button>
+    </div>
+
+    <!-- Login -->
+    <div class="admin-login" id="adminLogin">
+      <div style="font-size:36px;margin-bottom:12px">🔐</div>
+      <h3>เข้าสู่ระบบผู้ดูแล</h3>
+      <p>กรุณากรอกรหัสผ่านเพื่อแก้ไขข้อมูล</p>
+      <div class="input-wrap">
+        <input type="password" id="pwInput" placeholder="รหัสผ่าน" onkeydown="if(event.key==='Enter')doLogin()">
+      </div>
+      <div class="login-err" id="loginErr">รหัสผ่านไม่ถูกต้อง</div>
+      <button class="btn btn-primary" onclick="doLogin()">เข้าสู่ระบบ</button>
+      <p style="margin-top:14px;font-size:11px;color:var(--ink3)">รหัสเริ่มต้น: <code style="font-family:var(--mono);background:#eee;padding:1px 5px;border-radius:3px">admin1234</code></p>
+    </div>
+
+    <!-- Admin Content -->
+    <div class="admin-content" id="adminContent">
+      <div class="admin-toolbar">
+        <button class="btn btn-primary" onclick="toggleAddForm()">＋ เพิ่มสถานบริการ</button>
+        <button class="btn btn-success" onclick="saveAndClose()">💾 บันทึกและปิด</button>
+        <button class="btn btn-outline" onclick="doLogout()">ออกจากระบบ</button>
+        <div class="info" id="adminInfo">—</div>
+      </div>
+
+      <div class="add-row-form" id="addForm">
+        <h4>➕ เพิ่มสถานบริการใหม่</h4>
+        <div class="form-row">
+          <div class="fg"><label>ชื่อหน่วยบริการ</label><input type="text" id="nName" placeholder="รพ.สต.ชื่อ..."></div>
+          <div class="fg"><label>เป้า OPD</label><input type="number" id="nOPD" placeholder="0" min="0"></div>
+          <div class="fg"><label>HDC</label><input type="number" id="nHDC" placeholder="0" min="0"></div>
+          <div class="fg"><label>สอน.บัดดี้</label><input type="number" id="nBuddy" placeholder="0" min="0"></div>
+          <div class="fg"><label>หมอพร้อม</label><input type="number" id="nMor" placeholder="0" min="0"></div>
+          <div style="display:flex;gap:6px;align-self:flex-end">
+            <button class="btn btn-primary" onclick="addRow()">✓ เพิ่ม</button>
+            <button class="btn btn-outline" onclick="toggleAddForm()">ยกเลิก</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="admin-tbl-wrap">
+        <table class="admin-tbl">
+          <thead>
+            <tr>
+              <th style="width:36px">#</th>
+              <th class="tl">ชื่อหน่วยบริการ</th>
+              <th>เป้า OPD</th>
+              <th>HDC</th>
+              <th>สอน.บัดดี้</th>
+              <th>หมอพร้อม</th>
+              <th>รวมผลงาน</th>
+              <th>% สำเร็จ</th>
+              <th>ลบ</th>
+            </tr>
+          </thead>
+          <tbody id="adminTbody"></tbody>
+        </table>
+      </div>
+      <div class="update-line" id="adminUpdateLine"></div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ==================== DATA ====================
+const PASS = 'admin1234';
+
+let data = [
+  { name:'รพ.สต.ไพล',          opd:4218, hdc:0,   buddy:3,   mor:0 },
+  { name:'รพ.สต.กันตวจระมวล',  opd:4138, hdc:199, buddy:59,  mor:1 },
+  { name:'รพ.สต.เชื้อเพลิง',   opd:3817, hdc:16,  buddy:0,   mor:0 },
+  { name:'รพ.สต.บ้านกะดาด',    opd:3749, hdc:31,  buddy:2,   mor:0 },
+  { name:'รพ.สต.ทุ่งมน',       opd:3649, hdc:21,  buddy:6,   mor:0 },
+  { name:'รพ.สต.ตาเบา',        opd:3469, hdc:155, buddy:39,  mor:2 },
+  { name:'รพ.สต.ตานี',         opd:3138, hdc:12,  buddy:85,  mor:0 },
+  { name:'รพ.สต.โคกยาง',       opd:3033, hdc:0,   buddy:10,  mor:0 },
+  { name:'รพ.สต.โคกสะอาด',     opd:3028, hdc:40,  buddy:76,  mor:0 },
+  { name:'รพ.สต.ปราสาททนง',    opd:2847, hdc:0,   buddy:236, mor:0 },
+  { name:'รพ.สต.ปรือ',         opd:2750, hdc:0,   buddy:1,   mor:0 },
+  { name:'รพ.สต.บ้านมะเมียง',  opd:2723, hdc:23,  buddy:65,  mor:0 },
+  { name:'รพ.สต.บ้านพลวง',     opd:2680, hdc:36,  buddy:131, mor:0 },
+  { name:'รพ.สต.โชคนาสาม',     opd:2620, hdc:6,   buddy:116, mor:0 },
+  { name:'รพ.สต.บ้านรันเดง',   opd:2609, hdc:1,   buddy:14,  mor:0 },
+  { name:'รพ.สต.ทมอ',          opd:2587, hdc:165, buddy:17,  mor:1 },
+  { name:'รพ.สต.บ้านปลัด',     opd:2250, hdc:3,   buddy:58,  mor:0 },
+  { name:'รพ.สต.ประทัดบุ',     opd:2143, hdc:101, buddy:2,   mor:0 },
+  { name:'รพ.สต.บ้านไทร',      opd:2021, hdc:0,   buddy:2,   mor:0 },
+  { name:'รพ.สต.บ้านทัพไทย',   opd:1771, hdc:0,   buddy:44,  mor:0 },
+  { name:'รพ.สต.หนองใหญ่',     opd:1588, hdc:23,  buddy:64,  mor:0 },
+  { name:'รพ.สต.สมุด',         opd:1383, hdc:15,  buddy:1,   mor:0 },
+  { name:'PCC กังแอน',         opd:1348, hdc:32,  buddy:33,  mor:0 },
+  { name:'รพ.สต.บ้านปรือ',     opd:1285, hdc:0,   buddy:8,   mor:0 },
+];
+
+let lastUpdate = new Date().toLocaleDateString('th-TH',{year:'numeric',month:'long',day:'numeric'});
+let loggedIn = false;
+
+// ==================== CALC ====================
+function calc(d) {
+  const total = d.hdc + d.buddy + d.mor;
+  const t30 = d.opd * 0.30;
+  const pct = t30 > 0 ? (total / t30 * 100) : 0;
+  return { total, t30, pct };
+}
+
+function totals() {
+  return data.reduce((a,d) => {
+    const c = calc(d);
+    a.opd += d.opd; a.total += c.total; a.t30 += c.t30;
+    return a;
+  }, {opd:0, total:0, t30:0});
+}
+
+// ==================== PUBLIC VIEW ====================
+function renderPublic() {
+  renderHeroStats();
+  renderPublicChart();
+  renderPublicTable();
+  const ts = lastUpdate;
+  document.getElementById('heroDate').textContent = ts;
+  document.getElementById('tableDate').textContent = ts;
+  document.getElementById('updateLine').textContent = 'อัปเดตล่าสุดโดยผู้ดูแลระบบ: ' + ts;
+}
+
+function renderHeroStats() {
+  const t = totals();
+  const pct = t.t30 > 0 ? (t.total / t.t30 * 100) : 0;
+  const passing = data.filter(d => calc(d).pct >= 100).length;
+  const cards = [
+    { label:'สถานบริการ', val: data.length, sub:'แห่ง' },
+    { label:'เป้า OPD รวม', val: t.opd.toLocaleString(), sub:'ราย' },
+    { label:'ผลงานรวม', val: t.total.toLocaleString(), sub:'ราย' },
+    { label:'บรรลุเป้า 30%', val: pct.toFixed(1)+'%', sub:`เป้า ${Math.round(t.t30).toLocaleString()} ราย` },
+    { label:'ผ่านเกณฑ์', val: passing+'/'+data.length, sub:'สถานบริการ' },
+  ];
+  document.getElementById('heroStats').innerHTML = cards.map(c=>`
+    <div class="h-stat">
+      <div class="h-stat-label">${c.label}</div>
+      <div class="h-stat-val">${c.val}</div>
+      <div class="h-stat-sub">${c.sub}</div>
+    </div>`).join('');
+}
+
+function renderPublicChart() {
+  const maxV = Math.max(...data.map(d => Math.max(calc(d).total, calc(d).t30)));
+  const H = 170;
+  let html = '';
+  data.forEach(d => {
+    const c = calc(d);
+    const h1 = maxV > 0 ? Math.max(3, (c.total / maxV) * H) : 3;
+    const h2 = maxV > 0 ? Math.max(3, (c.t30   / maxV) * H) : 3;
+    const short = d.name.replace('รพ.สต.','').replace('PCC ','');
+    html += `<div class="bar-col">
+      <div class="bars">
+        <div class="b1" style="height:${h1}px" data-tip="ผลงาน: ${c.total.toLocaleString()}"></div>
+        <div class="b2" style="height:${h2}px" data-tip="เป้า 30%: ${Math.round(c.t30).toLocaleString()}"></div>
+      </div>
+      <div class="bar-label">${short}</div>
+    </div>`;
+  });
+  document.getElementById('barChart').innerHTML = html;
+}
+
+function renderPublicTable() {
+  let rows = '';
+  let totOPD=0, totT=0, totT30=0;
+  data.forEach((d,i) => {
+    const c = calc(d);
+    totOPD += d.opd; totT += c.total; totT30 += c.t30;
+    const color = c.pct >= 100 ? '#1a6641' : c.pct >= 50 ? '#7a4f00' : '#7a1a1a';
+    const bc = c.pct >= 100 ? 'b-green' : c.pct >= 50 ? 'b-amber' : 'b-red';
+    const bl = c.pct >= 100 ? 'ผ่านเกณฑ์' : c.pct >= 50 ? 'กำลังดำเนินการ' : 'ต้องเร่งรัด';
+    rows += `<tr>
+      <td class="rank">${i+1}</td>
+      <td class="tl">${d.name}</td>
+      <td class="num">${d.opd.toLocaleString()}</td>
+      <td class="num">${Math.round(c.t30)}</td>
+      <td class="num">${d.hdc}</td>
+      <td class="num">${d.buddy}</td>
+      <td class="num">${d.mor}</td>
+      <td class="num" style="font-weight:600">${c.total}</td>
+      <td>
+        <div class="prog-wrap">
+          <div class="prog-bar-bg"><div class="prog-bar" style="width:${Math.min(c.pct,100)}%;background:${color}"></div></div>
+          <span class="prog-pct" style="color:${color}">${c.pct.toFixed(1)}%</span>
+        </div>
+      </td>
+      <td><span class="badge ${bc}">${bl}</span></td>
+    </tr>`;
+  });
+  const totPct = totT30 > 0 ? (totT / totT30 * 100) : 0;
+  const tc = totPct >= 100 ? 'b-green' : totPct >= 50 ? 'b-amber' : 'b-red';
+  rows += `<tr class="total-row">
+    <td></td>
+    <td class="tl">รวมทั้งหมด</td>
+    <td class="num">${totOPD.toLocaleString()}</td>
+    <td class="num">${Math.round(totT30)}</td>
+    <td class="num"></td><td class="num"></td><td class="num"></td>
+    <td class="num" style="font-weight:700">${totT.toLocaleString()}</td>
+    <td>
+      <div class="prog-wrap">
+        <div class="prog-bar-bg"><div class="prog-bar" style="width:${Math.min(totPct,100)}%;background:${totPct>=100?'#1a6641':totPct>=50?'#7a4f00':'#7a1a1a'}"></div></div>
+        <span class="prog-pct">${totPct.toFixed(1)}%</span>
+      </div>
+    </td>
+    <td><span class="badge ${tc}">${totPct>=100?'ผ่านเกณฑ์':totPct>=50?'กำลังดำเนินการ':'ต้องเร่งรัด'}</span></td>
+  </tr>`;
+  document.getElementById('publicTbody').innerHTML = rows;
+}
+
+// ==================== ADMIN ====================
+function openAdmin() {
+  document.getElementById('adminOverlay').classList.add('open');
+  if (loggedIn) showAdminContent();
+}
+
+function closeAdmin() {
+  document.getElementById('adminOverlay').classList.remove('open');
+}
+
+function doLogin() {
+  const pw = document.getElementById('pwInput').value;
+  if (pw === PASS) {
+    loggedIn = true;
+    document.getElementById('loginErr').style.display = 'none';
+    showAdminContent();
+  } else {
+    document.getElementById('loginErr').style.display = 'block';
+    document.getElementById('pwInput').value = '';
+    document.getElementById('pwInput').focus();
+  }
+}
+
+function doLogout() {
+  loggedIn = false;
+  document.getElementById('adminContent').classList.remove('show');
+  document.getElementById('adminLogin').style.display = 'block';
+  document.getElementById('pwInput').value = '';
+  closeAdmin();
+}
+
+function showAdminContent() {
+  document.getElementById('adminLogin').style.display = 'none';
+  document.getElementById('adminContent').classList.add('show');
+  renderAdminTable();
+}
+
+function renderAdminTable() {
+  const t = totals();
+  const pct = t.t30 > 0 ? (t.total / t.t30 * 100) : 0;
+  document.getElementById('adminInfo').textContent =
+    `${data.length} สถานบริการ · รวมผลงาน ${t.total.toLocaleString()} ราย · ${pct.toFixed(1)}%`;
+
+  let rows = '';
+  data.forEach((d,i) => {
+    const c = calc(d);
+    const color = c.pct >= 100 ? '#1a6641' : c.pct >= 50 ? '#7a4f00' : '#7a1a1a';
+    rows += `<tr>
+      <td style="font-size:11px;color:#888;font-family:var(--mono)">${i+1}</td>
+      <td class="tl"><input type="text" value="${d.name}" onchange="edit(${i},'name',this.value)"></td>
+      <td><input type="number" min="0" value="${d.opd}" onchange="edit(${i},'opd',+this.value)"></td>
+      <td><input type="number" min="0" value="${d.hdc}" onchange="edit(${i},'hdc',+this.value)"></td>
+      <td><input type="number" min="0" value="${d.buddy}" onchange="edit(${i},'buddy',+this.value)"></td>
+      <td><input type="number" min="0" value="${d.mor}" onchange="edit(${i},'mor',+this.value)"></td>
+      <td style="font-weight:600;font-family:var(--mono);font-size:12px" id="at${i}">${c.total}</td>
+      <td style="font-size:12px;font-family:var(--mono);color:${color}" id="ap${i}">${c.pct.toFixed(1)}%</td>
+      <td><button class="btn btn-danger btn-sm" onclick="deleteRow(${i})">ลบ</button></td>
+    </tr>`;
+  });
+  // totals row
+  rows += `<tr class="total-row">
+    <td></td>
+    <td class="tl">รวม</td>
+    <td style="font-family:var(--mono);font-size:12px">${t.opd.toLocaleString()}</td>
+    <td colspan="3"></td>
+    <td style="font-family:var(--mono);font-size:12px;font-weight:700">${t.total.toLocaleString()}</td>
+    <td style="font-family:var(--mono);font-size:12px">${pct.toFixed(1)}%</td>
+    <td></td>
+  </tr>`;
+  document.getElementById('adminTbody').innerHTML = rows;
+  document.getElementById('adminUpdateLine').textContent = 'ข้อมูลล่าสุด: ' + lastUpdate;
+}
+
+function edit(i, field, val) {
+  data[i][field] = val;
+  const c = calc(data[i]);
+  const color = c.pct >= 100 ? '#1a6641' : c.pct >= 50 ? '#7a4f00' : '#7a1a1a';
+  const at = document.getElementById('at'+i);
+  const ap = document.getElementById('ap'+i);
+  if (at) at.textContent = c.total;
+  if (ap) { ap.textContent = c.pct.toFixed(1)+'%'; ap.style.color = color; }
+  // update info bar
+  const t = totals();
+  const pct = t.t30 > 0 ? (t.total / t.t30 * 100) : 0;
+  document.getElementById('adminInfo').textContent =
+    `${data.length} สถานบริการ · รวมผลงาน ${t.total.toLocaleString()} ราย · ${pct.toFixed(1)}%`;
+}
+
+function deleteRow(i) {
+  if (!confirm(`ยืนยันการลบ "${data[i].name}"?`)) return;
+  data.splice(i, 1);
+  renderAdminTable();
+  toast('ลบรายการสำเร็จ');
+}
+
+function toggleAddForm() {
+  const f = document.getElementById('addForm');
+  f.classList.toggle('open');
+  if (f.classList.contains('open')) document.getElementById('nName').focus();
+}
+
+function addRow() {
+  const name = document.getElementById('nName').value.trim();
+  if (!name) { alert('กรุณากรอกชื่อหน่วยบริการ'); return; }
+  data.push({
+    name,
+    opd:   parseInt(document.getElementById('nOPD').value)  || 0,
+    hdc:   parseInt(document.getElementById('nHDC').value)  || 0,
+    buddy: parseInt(document.getElementById('nBuddy').value)|| 0,
+    mor:   parseInt(document.getElementById('nMor').value)  || 0,
+  });
+  ['nName','nOPD','nHDC','nBuddy','nMor'].forEach(id => document.getElementById(id).value = '');
+  toggleAddForm();
+  renderAdminTable();
+  toast('เพิ่ม "' + name + '" สำเร็จ ✓', true);
+}
+
+function saveAndClose() {
+  lastUpdate = new Date().toLocaleDateString('th-TH',{year:'numeric',month:'long',day:'numeric'});
+  closeAdmin();
+  renderPublic();
+  toast('บันทึกและอัปเดตข้อมูลสำเร็จ ✓', true);
+}
+
+function switchTab(t) {
+  document.getElementById('tabPublic').classList.toggle('active', t==='public');
+  document.getElementById('tabAdmin').classList.toggle('active', t==='admin');
+}
+
+// ==================== TOAST ====================
+function toast(msg, green) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.className = 'toast show' + (green ? ' green' : '');
+  setTimeout(() => el.className = 'toast', 2800);
+}
+
+// ==================== INIT ====================
+renderPublic();
+</script>
+</body>
+</html>
